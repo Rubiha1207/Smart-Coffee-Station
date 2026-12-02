@@ -3,7 +3,7 @@
 ## **Projektbeschreibung**
 
 Die Smart Coffee Station ist ein IoT-Projekt zur Entwicklung einer intelligenten Kaffeestation.
-Ziel ist esm Bestellungen digital entgegenzunehmen, zentral zu verwalten und anschließend an die Hardware weiterzuleiten.
+Ziel ist es, Bestellungen digital entgegenzunehmen, zentral zu verwalten und anschließend an die Hardware weiterzuleiten.
 Das System verbindet eine webbasierte Bestellmöglichkeit mit einer zentralen Backend- und Kommunikationsinfrastruktur sowie einer ESP32-basierten Hardwaresteuerung. 
 
 ## **Technologien**
@@ -16,6 +16,7 @@ Das System verbindet eine webbasierte Bestellmöglichkeit mit einer zentralen Ba
 | Grafana | Visualisierung und Analyse der Daten |
 | ESP32 | Steuerung und Kommunikation mit der Hardware |
 | MQTT | Nachrichtenübertragung zwischen Backend und IoT-Komponenten |
+| Node-RED | Backend-Plattform zur Verarbeitung von Bestellungen und zur Steuerung der Kommunikation mit den IoT-Komponenten |
 
 ## **Voraussetzungen**
 
@@ -33,7 +34,7 @@ Docker muss auf dem eigenen Rechner installiert sein, wenn die Dienste lokal aus
 1. Öffnen Sie die Docker-Downloadseite: https://docs.docker.com/desktop/setup/install/windows-install/
 2. Laden Sie Docker Desktop für Windows herunter
 3. Führen Sie die Installationsdatei aus und folgen Sie den Installationsschritten.
-4. Verwenden Sie nach Möglichkeit das WSL-2 Backend, falles es auf ihrem System verfügbar ist.
+4. Verwenden Sie nach Möglichkeit das WSL-2 Backend, falls es auf ihrem System verfügbar ist.
 5. Starten Sie Docker Desktop nach der Installation
 6. Warten Sie bis Docker vollständig gestartet ist.
 
@@ -50,12 +51,12 @@ Falls WSL 2 noch nicht eingerichtet ist, finden Sie eine Anleitung in der offizi
 1. Öffnen Sie die Docker-Installationsdokumentation: https://docs.docker.com/engine/install/
 2. Wählen Sie ihre Linux-Distribution aus.
 3. Folgen Sie der Installationsanleitung für Docker Engine.
-4. Installaieren Sie zusätzlich das Docker Compose Plugin, falls es nicht bereits enthalten ist. Eine Anleitung finden Sie in der Docker-Compose-Dokumentation (https://docs.docker.com/compose/install/linux/).
+4. Installieren Sie zusätzlich das Docker Compose Plugin, falls es nicht bereits enthalten ist. Eine Anleitung finden Sie in der Docker-Compose-Dokumentation (https://docs.docker.com/compose/install/linux/).
 
 ## **Installation überprüfen**
 Öffnen Sie ihren Terminal und führen Sie folgende Befehle aus:
 
- docker -- version
+ docker --version
  docker compose version
 
 Anschließend kann die Installation mit einem Testcontainer überprüft werden:
@@ -79,7 +80,7 @@ Wechseln Sie anschließend in das Projektverzeichnis.
 
 ### **2. Umgebungsvariablen konfigurieren**
 Die benötigten Umgebungsvariablen werden in einer .env-Datei hinterlegt.
-Erstellen Sie dazu eine Kopie der bereitgestelleten Beispieldatei .env.example.
+Erstellen Sie dazu eine Kopie der bereitgestelleten Beispieldatei .env.example. Die Zugangsdaten in .env.example sind Beispielwerte und müssen vor dem Start der Docker-Umgebung durch eigene Zugangsdaten ersetzt werden. Jedes Teammitglied verwendet eine eigene lokale .env-Datei.
 
 **Windows (Powershell)**
 Copy-Item .env.example .env
@@ -100,7 +101,7 @@ Docker lädt beim ersten Start automatisch die benötigten Images herunter und e
 
 docker compose ps
 
-Wenn die Dienste erfolgreich gestartet sind, sollten Mosquitto, InfluxDB und Grafana als laufende Container angezeigt werden.
+Wenn die Dienste erfolgreich gestartet sind, sollten Mosquitto, InfluxDB, Grafana und Node-RED als laufende Container angezeigt werden.
 
 ### **4. Dienste aufrufen**
 Nach dem erfolgreichen Start sind die lokalen Dienste unter folgenden Adressen erreichbar:
@@ -110,17 +111,20 @@ Nach dem erfolgreichen Start sind die lokalen Dienste unter folgenden Adressen e
 | InfluxDB | http://localhost:8086 | 8086 |
 | Grafana | http://localhost:3000 | 3000 |
 | Mosquitto (MQTT) | localhost | 1883 |
+| Node-RED | http://localhost:1880 | 1880 |
 
 ## **Nützliche Docker-Befehle**
 
 | **Befehl** | **Beschreibung** |
 | :--- | :---: |
 | docker compose up -d | Dienste starten |
-| docker compose ps | Satus der Container anzeigen |
+| docker compose ps | Status der Container anzeigen |
 | docker compose stop | Dienste stoppen |
-| docker compose start | Gestoppe Dienste starten |
-| docker compose down | Container und Netzwerk entfernen |
+| docker compose start | Gestoppte Dienste starten |
+| docker compose down | Container und Netzwerk entfernen, aber nicht automatisch die benannten Volumes mit den gespeicherten Daten |
+| docker compose down -v | entfernt zusätzlich die Volumes und damit möglicherweise gespeicherte Daten |
 | docker compose logs -f | Protokolle anzeigen |
+| docker compose restart | alle Dienste neu starten |
 
 ## **Zusammenarbeit im Team**
 Jedes Teammitglied kann die Docker-Umgebung lokal auf dem eigenen Rechner ausführen.

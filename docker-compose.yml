@@ -27,6 +27,7 @@ services:
       DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUXDB_TOKEN}
     volumes:
       - influxdb-data:/var/lib/influxdb2
+      - influxdb-config:/etc/influxdb2
     restart: unless-stopped
 
   # Dashboard zur Visualisierung der Daten (Port 3000)
@@ -44,7 +45,28 @@ services:
       - influxdb
     restart: unless-stopped
 
+  # Backend für Bestellverwaltung und Freigabelogik (Port 1880)
+  nodered:
+    image: nodered/node-red:latest
+    container_name: smartcoffee-nodered
+    ports:
+      - "1880:1880"
+    volumes:
+      - nodered-data:/data
+    depends_on:
+      - mosquitto
+      - influxdb
+    restart: unless-stopped
+
 # Dauerhafte Speicherung der Daten
 volumes:
+  influxdb-config:
+    name: 23c781c48fc8f46ec97f668ccdc586363b5ca60aa50d309af43215a01904e1c9
+
   influxdb-data:
+    name: smartcoffeestationdocker_influxdb-data
+
   grafana-data:
+    name: smartcoffeestationdocker_grafana-data
+
+  nodered-data:
