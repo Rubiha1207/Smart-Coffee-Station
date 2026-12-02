@@ -1,0 +1,10 @@
+# Zugangsdaten
+.env
+
+# MQTT-Daten und Logs
+mosquitto/data/
+mosquitto/log/
+
+# Betriebssystem-Dateien
+.DS_Store
+Thumbs.db
