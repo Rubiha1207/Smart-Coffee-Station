@@ -11,36 +11,54 @@
 <nav class="navbar navbar-dark bg-dark mb-4">
     <div class="container">
         <span class="navbar-brand">Smart Coffee Station</span>
-        <a href="admin.html" class="btn btn-outline-light btn-sm">System & Preise</a>
+        <a href="admin.html" class="btn btn-outline-light btn-sm">System & Vorräte</a>
     </div>
 </nav>
 
-<div class="container">
+<div class="container" style="max-width: 700px;">
     <!-- Stationsstatus -->
     <div class="card mb-3">
-        <div class="card-body">
-            <h5 class="card-title">Stationsstatus</h5>
-            <p id="station-status" class="text-muted mb-0">Bereit – Warte auf Node-RED Verbindung...</p>
+        <div class="card-body d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="card-title mb-1">Stationsstatus</h5>
+                <p id="station-text" class="text-muted mb-0">Maschine ist bereit & Becher erkannt.</p>
+            </div>
+            <span id="station-badge" class="badge bg-success fs-6">Bereit</span>
         </div>
     </div>
 
-    <!-- Bestellmaske -->
+    <!-- Bestellformular -->
     <div class="card mb-3">
         <div class="card-body">
-            <h5 class="card-title">Kaffee bestellen</h5>
-            <select id="coffee-type" class="form-select mb-3">
-                <option value="standard">Kaffee Standard</option>
-                <option value="stark">Kaffee Stark</option>
-            </select>
-            <button id="order-btn" class="btn btn-primary w-100">Jetzt bestellen</button>
+            <h5 class="card-title mb-3">Kaffee bestellen</h5>
+            <form id="order-form">
+                <div class="mb-3">
+                    <label for="customer-name" class="form-label">Name (optional)</label>
+                    <input type="text" id="customer-name" class="form-control" placeholder="z. B. Alex">
+                </div>
+                <div class="mb-3">
+                    <label for="coffee-type" class="form-label">Getränk wählen</label>
+                    <select id="coffee-type" class="form-select">
+                        <option value="Kaffee">Kaffee</option>
+                        <option value="Capuccino">Capuccino</option>
+                        <option value="Espresso">Espresso</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Jetzt bestellen</button>
+            </form>
         </div>
     </div>
 
-    <!-- Warteschlange -->
-    <div class="card">
+    <!-- Statusanzeige & Warteschlange -->
+    <div class="card mb-4">
         <div class="card-body">
-            <h5 class="card-title">Warteschlange</h5>
-            <p id="queue-status" class="text-muted mb-0">Aktuell keine offenen Bestellungen.</p>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title mb-0">Aktuelle Bestellungen</h5>
+                <button id="simulate-step-btn" class="btn btn-outline-secondary btn-sm">Test-Fortschritt simulieren</button>
+            </div>
+            <ul id="order-list" class="list-group">
+                <!-- Wird automatisch über main.js mit Testdaten befüllt -->
+            </ul>
         </div>
     </div>
 </div>
