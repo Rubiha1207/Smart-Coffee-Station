@@ -53,3 +53,33 @@ Die Datenbank wird zunächst mit simulierten Daten getestet. Anschließend erfol
 Die gespeicherten Daten sollen über Grafana visualisiert werden.
 
 Die genaue Datenbankstruktur wird mit dem Backend-Team abgestimmt.
+## Implementierungsstand – 08.12.2026
+
+### Implementiert und getestet
+
+- Speicherung von Sensor- und Statusdaten in InfluxDB
+- MQTT-Kommunikation über Mosquitto
+- Verarbeitung und Validierung der Daten in Node-RED
+- Ablehnung negativer Gewichtswerte
+- Speicherung des MQTT-Zeitstempels
+- Python-Simulation mit Float-Datentyp
+- Visualisierung der Daten in Grafana
+- Anzeige des Offline-Status
+- Export des Node-RED-Flows und Grafana-Dashboards
+
+### Noch offen
+
+- Integration mit dem echten ESP32
+- Speicherung von Befehlen, Bestätigungen und Ereignissen
+- Automatische Offline-Erkennung
+- Behandlung doppelter MQTT-Nachrichten
+
+Die bisherigen Tests wurden mit simulierten Daten durchgeführt.
+
+### Einrichtung für Teammitglieder
+
+Den Node-RED-Flow importieren und das Paket
+node-red-contrib-influxdb installieren.
+Den eigenen InfluxDB-Token konfigurieren.
+Das Grafana-Dashboard importieren und die lokale
+InfluxDB-Datenquelle zuordnen.

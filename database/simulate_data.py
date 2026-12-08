@@ -23,7 +23,7 @@ while True:
 
     data = (
         f"sensors,device_id=coffee-station-01 "
-        f"cup_present={cup_present},bean_weight_g={bean_weight_g}i\n"
+        f"cup_present={cup_present},bean_weight_g={float(bean_weight_g)}\n"
         f'station_status,device_id=coffee-station-01 '
         f'status="{status}",wifi_connected=true,mqtt_connected=true'
     )

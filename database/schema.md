@@ -117,3 +117,13 @@ Weitere Felder zur Zuordnung von Ereignissen zu Bestellungen werden mit dem Back
 Node-RED verarbeitet die MQTT-Nachrichten und speichert die Daten in InfluxDB. Grafana verwendet die gespeicherten Daten zur Visualisierung.
 
 Das Schema ist ein Entwurf auf Grundlage des Kommunikationskonzepts. Die Measurement-Namen, Datentypen und zusätzlichen Ereignisfelder werden mit dem Backend abgestimmt.
+## Aktueller Implementierungsstand
+
+Die Measurements sensors und station_status sind
+implementiert und mit simulierten Daten getestet.
+
+commands, command_ack und events sind bisher
+geplant und noch nicht implementiert.
+
+Die Zeitstempelverarbeitung und Datenvalidierung
+wurden für Sensordaten getestet.
